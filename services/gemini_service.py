@@ -1,0 +1,11 @@
+import google.generativeai as genai
+from config.settings import GEMINI_API_KEY, GEMINI_MODEL_NAME
+
+genai.configure(api_key=GEMINI_API_KEY)
+
+model = genai.GenerativeModel(GEMINI_MODEL_NAME)
+
+
+def generate_response(prompt: str) -> str:
+    response = model.generate_content(prompt)
+    return response.text

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Real-Time Interviewer</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            padding: 40px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        #status {
+            margin-bottom: 20px;
+            color: lightgreen;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        #transcript {
+            white-space: pre-wrap;
+        }
+
+        #question {
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        #evaluation {
+            color: #34d399;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎤 AI Real-Time Interviewer</h1>
+    <div id="status">Connecting...</div>
+
+    <div class="card">
+        <h3>Live Transcript</h3>
+        <div id="transcript"></div>
+    </div>
+
+    <div class="card">
+        <h3>AI Question</h3>
+        <div id="question"></div>
+    </div>
+
+    <div class="card">
+        <h3>Final Evaluation</h3>
+        <div id="evaluation"></div>
+    </div>
+
+    <script>
+        const ws = new WebSocket("ws://127.0.0.1:8000/ws");
+
+        ws.onopen = () => {
+            document.getElementById("status").innerText = "Connected to AI";
+        };
+
+        ws.onmessage = (event) => {
+            const message = JSON.parse(event.data);
+
+            if (message.type === "transcript") {
+                document.getElementById("transcript").innerText = message.data;
+            }
+
+            if (message.type === "question") {
+                document.getElementById("question").innerText = message.data;
+            }
+
+            if (message.type === "evaluation") {
+                document.getElementById("evaluation").innerText = message.data;
+            }
+        };
+
+        ws.onerror = () => {
+            document.getElementById("status").innerText = "Connection Error";
+        };
+    </script>
+
+</body>
+
+</html>

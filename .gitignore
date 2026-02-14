@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+hackathon_env/
+venv/
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# HuggingFace cache
+.cache/
+
+# Temporary audio
+*.wav
+
+# VS Code
+.vscode/
+
+# Python build
+dist/
+build/
+*.egg-info/
